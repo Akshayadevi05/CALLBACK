@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALL BACK</title>
+</head>
+<body>
+    <h1>Call Back Function To See The Console</h1>
+    <h3>PROMISE USING</h3>
+
+    <div id="getdata"></div>
+   <script>
+        //callback
+        function greet(name, callback){
+            console.log("Welcome  " + name);
+            callback();
+        }
+        //This is the callback function
+
+        function thanks(){
+            console.log( "Thanks for coming");
+        }
+        greet("Akshaya", thanks);
+
+        function fetchdata(handledata){
+            fetch('https://jsonplaceholder.typicode.com/todos/5')
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data)
+        {
+            handledata(data);
+        })
+
+        .catch(function(error){
+            console.log("Error:", error);
+        })
+
+        }
+
+         function handledata(data){
+            console.log("Fetched Data:", data);
+            document.getElementById("getdata").innerText = JSON.stringify(data, null, 2);
+        }
+
+        fetchdata(handledata);
+    </script> 
+</body>
+</html>
